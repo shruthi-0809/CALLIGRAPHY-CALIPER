@@ -49,3 +49,6 @@ HTML5, CSS3, Canvas 2D, vanilla JavaScript and Web Audio API.
 
 ## Development Update 1
 Project development and documentation update.
+
+## Development Update 2
+Project development and documentation update.
