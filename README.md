@@ -46,3 +46,6 @@ Read the stamped width and tolerance, align the jaws to the stamped width, then 
 ## Technologies
 
 HTML5, CSS3, Canvas 2D, vanilla JavaScript and Web Audio API.
+
+## Development Update 1
+Project development and documentation update.
