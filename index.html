@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Calligraphy Caliper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-seal">CC</div>
+    <h1>CALLIGRAPHY CALIPER</h1>
+    <div class="loading-track"><i id="loadingBar"></i></div>
+    <p>Preparing the studio…</p>
+  </div>
+
+  <div class="paper-grain"></div>
+  <main id="app">
+    <section id="menuScreen" class="screen active">
+      <div class="menu-frame">
+        <div class="corner c1"></div><div class="corner c2"></div>
+        <div class="corner c3"></div><div class="corner c4"></div>
+        <header class="title-block">
+          <div class="flourish">◆ ━━━ ❦ ━━━ ◆</div>
+          <h1>CALLIGRAPHY <span>CALIPER</span></h1>
+          <p>Precision is an art. Every measurement tells a story.</p>
+        </header>
+        <div class="hero-caliper" aria-hidden="true">
+          <div class="caliper-jaw left"></div><div class="caliper-beam"></div><div class="caliper-jaw right"></div>
+          <div class="caliper-slide"></div>
+        </div>
+        <nav class="menu-actions">
+          <button class="gold-button primary" data-action="play">Play Game</button>
+          <button class="gold-button" data-action="help">How to Play</button>
+          <button class="gold-button" data-action="levels">Level Select</button>
+          <button class="gold-button" data-action="settings">Settings</button>
+          <button class="gold-button" data-action="scoreboard">Scoreboard</button>
+          <button class="gold-button" data-action="about">About Game</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="levelsScreen" class="screen">
+      <div class="panel parchment-panel">
+        <button class="close-button" data-back="menu">×</button>
+        <h2>Choose a Workshop</h2>
+        <div class="level-cards">
+          <article class="level-card">
+            <span class="level-number">I</span><h3>The Apprentice's Workshop</h3>
+            <p>Learn alignment and tolerance in a measured 8-part lesson.</p>
+            <button class="gold-button" data-start-level="1">Enter Level 1</button>
+          </article>
+          <article id="level2Card" class="level-card locked">
+            <span class="lock">🔒</span><span class="level-number">II</span>
+            <h3>The Master's Challenge</h3><p>Friction, spills and tighter tolerances. 12 decisive parts.</p>
+            <button class="gold-button" data-start-level="2">Enter Level 2</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-shell">
+        <header class="hud">
+          <button class="icon-button" id="pauseButton" aria-label="Pause">Ⅱ</button>
+          <div class="hud-stat"><small>Score</small><strong id="scoreValue">0</strong></div>
+          <div class="hud-stat"><small>Best</small><strong id="bestValue">0</strong></div>
+          <div class="hud-stat"><small>Level</small><strong id="levelValue">1</strong></div>
+          <div class="hud-stat"><small>Accuracy</small><strong id="accuracyValue">100%</strong></div>
+          <div class="hud-stat combo"><small>Combo</small><strong id="comboValue">×1</strong></div>
+          <div class="hud-stat"><small>Time</small><strong id="timerValue">02:00</strong></div>
+          <div class="hud-stat"><small>Parts</small><strong id="partsValue">8</strong></div>
+        </header>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <div class="worktable">
+          <aside class="instruction-scroll">
+            <h3 id="challengeTitle">Apprentice Trial</h3>
+            <p id="challengeText">Align the jaws to the stamped width.</p>
+            <div class="tolerance-box">
+              <small>Tolerance</small><strong id="toleranceValue">—</strong>
+              <small id="categoryHint">Sort into the matching tray</small>
+            </div>
+            <div id="hintText" class="hint">Hint: Use ← / → for fine adjustment.</div>
+          </aside>
+          <div class="game-center">
+            <div class="part-readout">
+              <div><small>Incoming component</small><strong id="partName">Quill Ferrule</strong></div>
+              <div class="width-seal"><small>Stamped width</small><strong id="partWidth">20.0 mm</strong></div>
+            </div>
+            <canvas id="gameCanvas" width="900" height="420" aria-label="Caliper measurement area"></canvas>
+            <div class="caliper-controls">
+              <button id="jawMinus" class="round-control" aria-label="Close jaws">−</button>
+              <div class="measurement-dial"><small>Measured</small><strong id="measuredValue">20.0 mm</strong></div>
+              <input id="jawSlider" type="range" min="10" max="60" value="20" step="0.1" aria-label="Caliper jaw opening">
+              <button id="jawPlus" class="round-control" aria-label="Open jaws">+</button>
+            </div>
+            <div id="frictionControls" class="friction-controls">
+              <span>Room state</span>
+              <button id="frictionHigh" class="friction active" data-friction="high">High Friction</button>
+              <button id="frictionZero" class="friction" data-friction="zero">Zero Friction</button>
+            </div>
+          </div>
+        </div>
+        <div id="trayArea" class="tray-area">
+          <button class="tray under" data-tray="under"><span>Reject</span><small>Below range</small></button>
+          <button class="tray within" data-tray="within"><span>Accept</span><small>Within range</small></button>
+          <button class="tray over" data-tray="over"><span>Reject</span><small>Above range</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="helpScreen" class="screen">
+      <div class="panel parchment-panel help-panel">
+        <button class="close-button" data-back="menu">×</button>
+        <h2>Scholar's Field Guide</h2>
+        <div class="help-grid">
+          <article><b>1</b><h3>The Caliper</h3><p>Vernier calipers measure the outside width of an object with two jaws.</p></article>
+          <article><b>2</b><h3>Open & Close</h3><p>Drag the jaw or use the slider, −/+, arrow keys and A/D/W/S controls.</p></article>
+          <article><b>3</b><h3>Read the Scale</h3><p>Match the jaws to the stamped component width. The readout is precise to 0.1 mm.</p></article>
+          <article><b>4</b><h3>Compare Tolerance</h3><p>Compare the measured width with the stated inclusive range.</p></article>
+          <article><b>5</b><h3>Sort</h3><p>Send Below, Within or Above-range components to their corresponding tray.</p></article>
+          <article><b>6</b><h3>Friction & Spills</h3><p>High friction moves slowly; zero friction moves rapidly. Avoid moving ink spills in Level 2.</p></article>
+        </div>
+        <canvas id="helpCanvas" width="760" height="170"></canvas>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen">
+      <div class="panel parchment-panel narrow">
+        <button class="close-button" data-back="menu">×</button>
+        <h2>Studio Settings</h2>
+        <label class="setting-row">Sound Effects <input id="soundToggle" type="checkbox" checked></label>
+        <label class="setting-row">Music <input id="musicToggle" type="checkbox" checked></label>
+        <label class="setting-row">Volume <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+        <label class="setting-row">Animations <input id="animationToggle" type="checkbox" checked></label>
+        <label class="setting-row">Difficulty
+          <select id="difficultySelect"><option value="easy">Apprentice</option><option value="normal" selected>Scholar</option><option value="hard">Master</option></select>
+        </label>
+        <button id="resetProgress" class="danger-button">Reset Progress</button>
+      </div>
+    </section>
+
+    <section id="scoreScreen" class="screen">
+      <div class="panel parchment-panel narrow">
+        <button class="close-button" data-back="menu">×</button>
+        <h2>Scholar's Ledger</h2>
+        <div class="ledger" id="ledger"></div>
+      </div>
+    </section>
+
+    <section id="aboutScreen" class="screen">
+      <div class="panel parchment-panel narrow">
+        <button class="close-button" data-back="menu">×</button>
+        <h2>About the Atelier</h2>
+        <p>Calligraphy Caliper is a precision puzzle about measurement, patience and craft. Every component is drawn in a royal vintage manuscript workshop.</p>
+        <p>Built with HTML5 Canvas and vanilla JavaScript. No network connection or external assets required.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div id="modalCard" class="modal-card parchment-panel">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
